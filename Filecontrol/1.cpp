@@ -3,26 +3,18 @@
 #include <string>
 #include <vector>
 
-#ifdef _WIN32
-#include <windows.h>
-#endif
-
 int main() {
-    #ifdef _WIN32
-        SetConsoleOutputCP(CP_UTF8);
-        SetConsoleCP(CP_UTF8);
-    #endif
-
-    std::ifstream in("text.txt");
-    if(!in) return 1;
+    std::ifstream in("text.txt");//1
     std::string line;
-    std::vector<std::string> lines;
-    while (std::getline(in , line)) {
-        std::cout << line << '\n';
-        lines.push_back(line);
+    std::vector<std::string> memory;
+    while(std::getline(in, line)) {
+        memory.push_back(line);
     }
-    for(size_t i = 0; i < lines.size(); i++) {
-        std::cout << lines[i] << '\n';
+    in.close();//2
+    std::ofstream out("out.txt");//3
+    for (std::string p : memory) {
+        out << p << '\n';
     }
+    out.close();
     return 0;
 }
